@@ -1,6 +1,6 @@
 from os import environ
     
-def split_bucket_env() -> (str, str):
+def split_bucket_env() ->(str, str):
     """Basic function to extract the name of the bucket
     and the folder structure behind it. As several Google
     Storage libraries need to know just the name of the 
@@ -12,11 +12,15 @@ def split_bucket_env() -> (str, str):
     :return: Bucket name, bucket path prefix
     :rtype: (str, str)
     """
-    env_var = environ.get('BUCKET_PATH', "")
-    splitted_env_var = env_var.replace("gs://", "").split("/")
+    bucket_info = environ.get('BUCKET', '')
     
-    base_bucket = splitted_env_var[0]
-    path_preffix = "" if len(splitted_env_var) == 1 else "/".join(splitted_env_var[1:])
+    if '/' in bucket_info:
+        parts = bucket_info.split('/', 1)
+        bucket_name = parts[0]
+        bucket_path = parts[1]
+    else:
+        bucket_name = bucket_info
+        bucket_path = ''
     
-    return base_bucket, path_preffix        
+    return bucket_name, bucket_path
         
