@@ -1,0 +1,16 @@
+*.pyc
+.vscode
+__pycache__/
+*.egg-info
+
+# Folders
+.idea/
+build/
+dist/
+venv/
+.eggs/
+
+# Nose files
+.noseids
+.coverage
+nosetests.xml
