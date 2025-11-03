@@ -100,16 +100,16 @@ class GCloudStorage:
         :rtype: str
         """
         blob = self.__generate_blob(destination_storage_path, destination_file_name, data_encoding)
-        
+    
         if data_type == 'str':
             blob.upload_from_string(data)
         elif data_type == 'file':
-            blob.upload_from_filename(data)
-        else:
             raise NotImplementedError
-        
+        else:
+            blob.upload_from_filename(data)
+    
         file_path = self.get_storage_complete_file_path(destination_file_name, destination_storage_path, with_bucket=True)
-        
+    
         self.logger.info(f"Uploaded file to gcloud path {file_path}")
         return file_path
         
