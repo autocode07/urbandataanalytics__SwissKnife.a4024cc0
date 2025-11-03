@@ -8,7 +8,7 @@ from SwissKnife.info import BUCKET_NAME, BUCKET_PATH_PREFIX
 
 class GCloudStorage:
 
-    def __init__(self, logger: logging.Logger = logging.getLogger("GCloudStorage")):
+    def __init__(self, logger: logging.Logger=logging.getLogger('GCloudStorage')):
         """Creates a new GCloudStorage object. To do so, it's needed
         to have an environmental variable GOOGLE_APPLICATION_CREDENTIALS
         which contains the path of the SA that will be used for authentication.
@@ -19,9 +19,8 @@ class GCloudStorage:
         :type logger: logging.Logger, optional
         """
         self.logger = logger
-        self.logger.info(f"Building a new gcloud Storage client for bucket {BUCKET_NAME}")
-        self.storage_client = gcloud.Client()
-        self.bucket = self.storage_client.get_bucket(BUCKET_NAME)
+        self.client = gcloud.Client()
+        self.bucket = self.client.bucket(BUCKET_NAME)
         
     def save_file(self,
                   origin_local_path: str,
